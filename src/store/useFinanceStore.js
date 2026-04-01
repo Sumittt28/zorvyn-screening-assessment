@@ -1,6 +1,7 @@
 import { create } from 'zustand'
 
 import { mockTransactions } from '../data/mockTransactions'
+import { readFinanceStorage } from '../utils/storage'
 
 export const defaultFilters = {
   search: '',
@@ -11,10 +12,24 @@ export const defaultFilters = {
 
 export const roleOptions = ['viewer', 'admin']
 
+const persistedFinanceState = readFinanceStorage()
+const initialRole = persistedFinanceState?.role || 'viewer'
+const initialTransactions =
+  Array.isArray(persistedFinanceState?.transactions)
+    ? persistedFinanceState.transactions
+    : mockTransactions
+
 export const useFinanceStore = create((set) => ({
-  role: 'viewer',
-  transactions: mockTransactions,
+  role: initialRole,
+  transactions: initialTransactions,
   filters: defaultFilters,
+  hydrateState: (persistedState) =>
+    set((state) => ({
+      role: persistedState.role || state.role,
+      transactions: Array.isArray(persistedState.transactions)
+        ? persistedState.transactions
+        : state.transactions,
+    })),
   setRole: (role) => set({ role }),
   setFilter: (key, value) =>
     set((state) => ({
