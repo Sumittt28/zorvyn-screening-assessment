@@ -1,5 +1,6 @@
 import OverviewSummary from '../components/dashboard/OverviewSummary'
 import SectionCard from '../components/shared/SectionCard'
+import TransactionsSection from '../components/transactions/TransactionsSection'
 import { useDashboardMetrics } from '../hooks/useDashboardMetrics'
 
 const insightPlaceholders = [
@@ -119,44 +120,9 @@ function DashboardPage() {
       <section id="transactions">
         <SectionCard
           title="Transactions"
-          description="Search, filters, sorting, and the table will land in this section."
+          description="Search, filter, and sort every record without leaving the dashboard."
         >
-          <div className="space-y-5">
-            <div className="grid gap-3 md:grid-cols-[minmax(0,1fr)_200px_200px]">
-              <div className="rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-400">
-                Search across {overviewMetrics.transactionCount} transactions
-              </div>
-              <div className="rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-400">
-                Filter category
-              </div>
-              <div className="rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-400">
-                Filter type
-              </div>
-            </div>
-
-            <div className="overflow-hidden rounded-[24px] border border-slate-200">
-              <div className="grid grid-cols-[1.1fr_0.8fr_1fr_0.8fr] gap-3 border-b border-slate-200 bg-slate-50 px-4 py-3 text-xs font-semibold uppercase tracking-[0.2em] text-slate-500">
-                <span>Date</span>
-                <span>Amount</span>
-                <span>Category</span>
-                <span>Type</span>
-              </div>
-
-              <div className="space-y-3 bg-white p-4">
-                {[1, 2, 3, 4].map((row) => (
-                  <div
-                    key={row}
-                    className="grid grid-cols-[1.1fr_0.8fr_1fr_0.8fr] gap-3 rounded-2xl border border-slate-100 bg-slate-50/60 px-4 py-4 text-sm text-slate-400"
-                  >
-                    <span>Pending data</span>
-                    <span>--</span>
-                    <span>--</span>
-                    <span>--</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
+          <TransactionsSection />
         </SectionCard>
       </section>
     </main>

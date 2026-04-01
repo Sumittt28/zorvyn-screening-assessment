@@ -1,0 +1,92 @@
+import { defaultFilters } from '../../store/useFinanceStore'
+import { transactionSortOptions } from '../../utils/finance'
+
+function filterFieldClassName() {
+  return 'h-12 rounded-2xl border border-slate-200 bg-slate-50 px-4 text-sm text-slate-700 outline-none transition placeholder:text-slate-400 focus:border-slate-400 focus:bg-white'
+}
+
+function TransactionFilters({
+  categories,
+  filters,
+  resultCount,
+  totalTransactions,
+  onFilterChange,
+  onResetFilters,
+}) {
+  const hasActiveFilters =
+    filters.search !== defaultFilters.search ||
+    filters.category !== defaultFilters.category ||
+    filters.type !== defaultFilters.type ||
+    filters.sortBy !== defaultFilters.sortBy
+
+  return (
+    <div className="space-y-4">
+      <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <p className="text-xs font-semibold uppercase tracking-[0.22em] text-slate-500">
+            Transaction explorer
+          </p>
+          <p className="mt-2 text-sm text-slate-600">
+            Showing {resultCount} of {totalTransactions} transactions
+          </p>
+        </div>
+
+        <button
+          type="button"
+          onClick={onResetFilters}
+          disabled={!hasActiveFilters}
+          className="inline-flex h-11 items-center justify-center rounded-full border border-slate-300 px-5 text-sm font-medium text-slate-700 transition hover:border-slate-950 hover:text-slate-950 disabled:cursor-not-allowed disabled:border-slate-200 disabled:text-slate-300"
+        >
+          Reset filters
+        </button>
+      </div>
+
+      <div className="grid gap-3 lg:grid-cols-[minmax(0,1.2fr)_repeat(3,minmax(0,220px))]">
+        <input
+          type="search"
+          value={filters.search}
+          onChange={(event) => onFilterChange('search', event.target.value)}
+          placeholder="Search title, category, type, amount..."
+          className={filterFieldClassName()}
+        />
+
+        <select
+          value={filters.category}
+          onChange={(event) => onFilterChange('category', event.target.value)}
+          className={filterFieldClassName()}
+        >
+          <option value="all">All categories</option>
+          {categories.map((category) => (
+            <option key={category} value={category}>
+              {category}
+            </option>
+          ))}
+        </select>
+
+        <select
+          value={filters.type}
+          onChange={(event) => onFilterChange('type', event.target.value)}
+          className={filterFieldClassName()}
+        >
+          <option value="all">All types</option>
+          <option value="income">Income</option>
+          <option value="expense">Expense</option>
+        </select>
+
+        <select
+          value={filters.sortBy}
+          onChange={(event) => onFilterChange('sortBy', event.target.value)}
+          className={filterFieldClassName()}
+        >
+          {transactionSortOptions.map((option) => (
+            <option key={option.value} value={option.value}>
+              {option.label}
+            </option>
+          ))}
+        </select>
+      </div>
+    </div>
+  )
+}
+
+export default TransactionFilters

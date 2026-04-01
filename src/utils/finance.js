@@ -29,6 +29,12 @@ export function formatCurrency(amount) {
   }).format(amount)
 }
 
+export function formatSignedCurrency(amount, type) {
+  const prefix = type === 'income' ? '+' : '-'
+
+  return `${prefix}${formatCurrency(amount)}`
+}
+
 export function formatDisplayDate(dateString) {
   return new Intl.DateTimeFormat('en-US', {
     month: 'short',
@@ -88,4 +94,59 @@ export function getDashboardMetrics(transactions) {
       transactions.map((transaction) => transaction.category),
     ).size,
   }
+}
+
+export const transactionSortOptions = [
+  { value: 'date-desc', label: 'Newest first' },
+  { value: 'date-asc', label: 'Oldest first' },
+  { value: 'amount-desc', label: 'Highest amount' },
+  { value: 'amount-asc', label: 'Lowest amount' },
+  { value: 'category-asc', label: 'Category A-Z' },
+]
+
+export function getTransactionCategories(transactions) {
+  return [...new Set(transactions.map((transaction) => transaction.category))].sort()
+}
+
+export function getFilteredTransactions(transactions, filters) {
+  const searchTerm = filters.search.trim().toLowerCase()
+
+  const filteredTransactions = transactions.filter((transaction) => {
+    const matchesCategory =
+      filters.category === 'all' || transaction.category === filters.category
+
+    const matchesType =
+      filters.type === 'all' || transaction.type === filters.type
+
+    const matchesSearch =
+      searchTerm.length === 0 ||
+      [
+        transaction.title,
+        transaction.category,
+        transaction.type,
+        transaction.amount.toString(),
+        formatDisplayDate(transaction.date),
+      ]
+        .join(' ')
+        .toLowerCase()
+        .includes(searchTerm)
+
+    return matchesCategory && matchesType && matchesSearch
+  })
+
+  return filteredTransactions.sort((left, right) => {
+    switch (filters.sortBy) {
+      case 'date-asc':
+        return parseTransactionDate(left.date) - parseTransactionDate(right.date)
+      case 'amount-desc':
+        return right.amount - left.amount
+      case 'amount-asc':
+        return left.amount - right.amount
+      case 'category-asc':
+        return left.category.localeCompare(right.category)
+      case 'date-desc':
+      default:
+        return parseTransactionDate(right.date) - parseTransactionDate(left.date)
+    }
+  })
 }
