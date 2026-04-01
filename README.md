@@ -10,6 +10,7 @@ The dashboard focuses on frontend engineering quality rather than backend integr
 - Time-based balance trend chart built with Recharts
 - Category-based spending breakdown chart built with Recharts
 - Transactions table with search, category/type filters, sorting, and empty states
+- CSV and JSON export actions for the currently visible transaction set
 - Role switcher with `Viewer` and `Admin` modes
 - Admin-only add and edit transaction flows
 - Derived insights for top spending category, month comparison, and cash flow
@@ -99,6 +100,7 @@ Role changes and transaction edits persist locally.
 - Transaction data starts from mock JSON and is then persisted in LocalStorage.
 - If LocalStorage is cleared, the app falls back to the bundled mock dataset.
 - Search matches transaction title, category, type, amount text, and formatted date.
+- Export actions use the current transaction view, so active search, filters, and sorting shape the downloaded file.
 
 ## Verification
 

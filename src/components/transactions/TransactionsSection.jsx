@@ -2,7 +2,9 @@ import { useState } from 'react'
 
 import { useFinanceStore } from '../../store/useFinanceStore'
 import { useTransactionsView } from '../../hooks/useTransactionsView'
+import { exportTransactionsToCsv, exportTransactionsToJson } from '../../utils/export'
 import EmptyTransactionsState from './EmptyTransactionsState'
+import TransactionExportActions from './TransactionExportActions'
 import TransactionFilters from './TransactionFilters'
 import TransactionFormModal from './TransactionFormModal'
 import TransactionTable from './TransactionTable'
@@ -30,6 +32,14 @@ function TransactionsSection() {
 
   function handleUpdateTransaction(updatedTransaction) {
     updateTransaction(editingTransaction.id, updatedTransaction)
+  }
+
+  function handleExportCsv() {
+    exportTransactionsToCsv(transactions)
+  }
+
+  function handleExportJson() {
+    exportTransactionsToJson(transactions)
   }
 
   if (totalTransactions === 0) {
@@ -69,24 +79,35 @@ function TransactionsSection() {
           </div>
 
           {isAdmin ? (
-            <button
-              type="button"
-              onClick={() => setIsCreateModalOpen(true)}
-              className="inline-flex h-12 items-center justify-center rounded-full bg-slate-950 px-5 text-sm font-medium text-white transition hover:bg-slate-800 focus-visible:ring-4 focus-visible:ring-slate-200"
-            >
-              Add transaction
-            </button>
+            <div className="flex flex-wrap gap-3">
+              <button
+                type="button"
+                onClick={() => setIsCreateModalOpen(true)}
+                className="inline-flex h-12 items-center justify-center rounded-full bg-slate-950 px-5 text-sm font-medium text-white transition hover:bg-slate-800 focus-visible:ring-4 focus-visible:ring-slate-200"
+              >
+                Add transaction
+              </button>
+            </div>
           ) : null}
         </div>
 
-        <TransactionFilters
-          categories={categories}
-          filters={filters}
-          resultCount={transactions.length}
-          totalTransactions={totalTransactions}
-          onFilterChange={setFilter}
-          onResetFilters={resetFilters}
-        />
+        <div className="grid gap-4 xl:grid-cols-[minmax(0,1fr)_auto] xl:items-end">
+          <TransactionFilters
+            categories={categories}
+            filters={filters}
+            resultCount={transactions.length}
+            totalTransactions={totalTransactions}
+            onFilterChange={setFilter}
+            onResetFilters={resetFilters}
+          />
+
+          <TransactionExportActions
+            disabled={transactions.length === 0}
+            onExportCsv={handleExportCsv}
+            onExportJson={handleExportJson}
+            resultCount={transactions.length}
+          />
+        </div>
 
         {transactions.length === 0 ? (
           <EmptyTransactionsState
