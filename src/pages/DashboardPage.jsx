@@ -26,7 +26,7 @@ function DashboardPage() {
 
   return (
     <main className="space-y-6">
-      <section className="overflow-hidden rounded-[32px] border border-white/80 bg-white/78 p-6 shadow-[0_22px_60px_rgba(15,23,42,0.08)] backdrop-blur sm:p-7">
+      <section className="overflow-hidden rounded-[32px] border border-white/80 bg-white/78 p-6 shadow-[0_22px_60px_rgba(15,23,42,0.08)] backdrop-blur motion-safe:animate-[rise-in_360ms_ease-out] sm:p-7">
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-3xl space-y-4">
             <span className="inline-flex rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-xs font-semibold uppercase tracking-[0.24em] text-emerald-700">
@@ -46,13 +46,13 @@ function DashboardPage() {
             </div>
           </div>
 
-          <div className="grid gap-4 sm:grid-cols-2">
+          <div className="grid gap-4 sm:grid-cols-3">
             <div className="rounded-[24px] border border-slate-200 bg-slate-50 px-5 py-4">
               <p className="text-xs font-semibold uppercase tracking-[0.22em] text-slate-500">
-                Window
+                Focus month
               </p>
               <p className="mt-2 text-lg font-semibold text-slate-950">
-                April planning cycle
+                {overviewMetrics.referenceMonthLabel}
               </p>
             </div>
             <div className="rounded-[24px] border border-amber-200 bg-amber-50 px-5 py-4">
@@ -61,6 +61,14 @@ function DashboardPage() {
               </p>
               <p className="mt-2 text-lg font-semibold text-amber-950">
                 {todayLabel}
+              </p>
+            </div>
+            <div className="rounded-[24px] border border-emerald-200 bg-emerald-50 px-5 py-4">
+              <p className="text-xs font-semibold uppercase tracking-[0.22em] text-emerald-700">
+                Persistence
+              </p>
+              <p className="mt-2 text-lg font-semibold text-emerald-950">
+                Saved locally
               </p>
             </div>
           </div>

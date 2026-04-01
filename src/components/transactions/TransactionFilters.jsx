@@ -2,7 +2,7 @@ import { defaultFilters } from '../../store/useFinanceStore'
 import { transactionSortOptions } from '../../utils/finance'
 
 function filterFieldClassName() {
-  return 'h-12 rounded-2xl border border-slate-200 bg-slate-50 px-4 text-sm text-slate-700 outline-none transition placeholder:text-slate-400 focus:border-slate-400 focus:bg-white'
+  return 'h-12 rounded-2xl border border-slate-200 bg-slate-50 px-4 text-sm text-slate-700 outline-none transition placeholder:text-slate-400 focus:border-slate-400 focus:bg-white focus-visible:ring-4 focus-visible:ring-emerald-100'
 }
 
 function TransactionFilters({
@@ -35,7 +35,7 @@ function TransactionFilters({
           type="button"
           onClick={onResetFilters}
           disabled={!hasActiveFilters}
-          className="inline-flex h-11 items-center justify-center rounded-full border border-slate-300 px-5 text-sm font-medium text-slate-700 transition hover:border-slate-950 hover:text-slate-950 disabled:cursor-not-allowed disabled:border-slate-200 disabled:text-slate-300"
+          className="inline-flex h-11 items-center justify-center rounded-full border border-slate-300 px-5 text-sm font-medium text-slate-700 transition hover:border-slate-950 hover:text-slate-950 focus-visible:ring-4 focus-visible:ring-emerald-100 disabled:cursor-not-allowed disabled:border-slate-200 disabled:text-slate-300"
         >
           Reset filters
         </button>

@@ -95,7 +95,7 @@ function TransactionFormModal({
           <button
             type="button"
             onClick={onClose}
-            className="inline-flex size-11 items-center justify-center rounded-full border border-slate-200 text-lg text-slate-500 transition hover:border-slate-950 hover:text-slate-950"
+            className="inline-flex size-11 items-center justify-center rounded-full border border-slate-200 text-lg text-slate-500 transition hover:border-slate-950 hover:text-slate-950 focus-visible:ring-4 focus-visible:ring-emerald-100"
             aria-label="Close transaction form"
           >
             x
@@ -111,7 +111,7 @@ function TransactionFormModal({
                 value={draft.title}
                 onChange={(event) => updateDraftField('title', event.target.value)}
                 placeholder="Freelance workshop"
-                className="h-12 w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 text-sm text-slate-700 outline-none transition placeholder:text-slate-400 focus:border-slate-400 focus:bg-white"
+                className="h-12 w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 text-sm text-slate-700 outline-none transition placeholder:text-slate-400 focus:border-slate-400 focus:bg-white focus-visible:ring-4 focus-visible:ring-emerald-100"
               />
             </label>
 
@@ -121,7 +121,7 @@ function TransactionFormModal({
                 type="date"
                 value={draft.date}
                 onChange={(event) => updateDraftField('date', event.target.value)}
-                className="h-12 w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 text-sm text-slate-700 outline-none transition focus:border-slate-400 focus:bg-white"
+                className="h-12 w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 text-sm text-slate-700 outline-none transition focus:border-slate-400 focus:bg-white focus-visible:ring-4 focus-visible:ring-emerald-100"
               />
             </label>
 
@@ -134,7 +134,7 @@ function TransactionFormModal({
                 value={draft.amount}
                 onChange={(event) => updateDraftField('amount', event.target.value)}
                 placeholder="0.00"
-                className="h-12 w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 text-sm text-slate-700 outline-none transition placeholder:text-slate-400 focus:border-slate-400 focus:bg-white"
+                className="h-12 w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 text-sm text-slate-700 outline-none transition placeholder:text-slate-400 focus:border-slate-400 focus:bg-white focus-visible:ring-4 focus-visible:ring-emerald-100"
               />
             </label>
 
@@ -143,7 +143,7 @@ function TransactionFormModal({
               <select
                 value={draft.type}
                 onChange={(event) => updateDraftField('type', event.target.value)}
-                className="h-12 w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 text-sm text-slate-700 outline-none transition focus:border-slate-400 focus:bg-white"
+                className="h-12 w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 text-sm text-slate-700 outline-none transition focus:border-slate-400 focus:bg-white focus-visible:ring-4 focus-visible:ring-emerald-100"
               >
                 <option value="expense">Expense</option>
                 <option value="income">Income</option>
@@ -159,7 +159,7 @@ function TransactionFormModal({
               value={draft.category}
               onChange={(event) => updateDraftField('category', event.target.value)}
               placeholder="Salary"
-              className="h-12 w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 text-sm text-slate-700 outline-none transition placeholder:text-slate-400 focus:border-slate-400 focus:bg-white"
+              className="h-12 w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 text-sm text-slate-700 outline-none transition placeholder:text-slate-400 focus:border-slate-400 focus:bg-white focus-visible:ring-4 focus-visible:ring-emerald-100"
             />
             <datalist id="transaction-category-options">
               {categories.map((category) => (
@@ -178,13 +178,13 @@ function TransactionFormModal({
             <button
               type="button"
               onClick={onClose}
-              className="inline-flex h-12 items-center justify-center rounded-full border border-slate-300 px-5 text-sm font-medium text-slate-700 transition hover:border-slate-950 hover:text-slate-950"
+              className="inline-flex h-12 items-center justify-center rounded-full border border-slate-300 px-5 text-sm font-medium text-slate-700 transition hover:border-slate-950 hover:text-slate-950 focus-visible:ring-4 focus-visible:ring-emerald-100"
             >
               Cancel
             </button>
             <button
               type="submit"
-              className="inline-flex h-12 items-center justify-center rounded-full bg-slate-950 px-5 text-sm font-medium text-white transition hover:bg-slate-800"
+              className="inline-flex h-12 items-center justify-center rounded-full bg-slate-950 px-5 text-sm font-medium text-white transition hover:bg-slate-800 focus-visible:ring-4 focus-visible:ring-slate-200"
             >
               {mode === 'edit' ? 'Save changes' : 'Add transaction'}
             </button>

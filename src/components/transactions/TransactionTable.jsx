@@ -53,7 +53,7 @@ function TransactionTable({ onEditTransaction, role, transactions }) {
               <button
                 type="button"
                 onClick={() => onEditTransaction(transaction)}
-                className="mt-4 inline-flex h-10 items-center justify-center rounded-full border border-slate-300 px-4 text-sm font-medium text-slate-700 transition hover:border-slate-950 hover:text-slate-950"
+                className="mt-4 inline-flex h-10 items-center justify-center rounded-full border border-slate-300 px-4 text-sm font-medium text-slate-700 transition hover:border-slate-950 hover:text-slate-950 focus-visible:ring-4 focus-visible:ring-emerald-100"
               >
                 Edit
               </button>
@@ -114,7 +114,7 @@ function TransactionTable({ onEditTransaction, role, transactions }) {
                   <button
                     type="button"
                     onClick={() => onEditTransaction(transaction)}
-                    className="inline-flex h-10 items-center justify-center rounded-full border border-slate-300 px-4 text-sm font-medium text-slate-700 transition hover:border-slate-950 hover:text-slate-950"
+                    className="inline-flex h-10 items-center justify-center rounded-full border border-slate-300 px-4 text-sm font-medium text-slate-700 transition hover:border-slate-950 hover:text-slate-950 focus-visible:ring-4 focus-visible:ring-emerald-100"
                   >
                     Edit
                   </button>

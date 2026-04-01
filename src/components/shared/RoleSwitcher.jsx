@@ -18,7 +18,7 @@ function RoleSwitcher() {
               key={option}
               type="button"
               onClick={() => setRole(option)}
-              className={`rounded-2xl px-4 py-3 text-sm font-medium capitalize transition ${
+              className={`rounded-2xl px-4 py-3 text-sm font-medium capitalize transition focus-visible:ring-4 focus-visible:ring-white/15 ${
                 isActive
                   ? 'bg-white text-slate-950 shadow-[0_10px_30px_rgba(15,23,42,0.18)]'
                   : 'text-slate-300 hover:bg-white/[0.08] hover:text-white'

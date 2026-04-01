@@ -17,7 +17,7 @@ function AppShell({ children }) {
   return (
     <div className="min-h-screen bg-[radial-gradient(circle_at_top_left,_rgba(15,118,110,0.22),_transparent_24%),radial-gradient(circle_at_top_right,_rgba(245,158,11,0.16),_transparent_21%),linear-gradient(180deg,_#f8f4ec_0%,_#f5efe1_100%)] px-4 py-4 text-slate-900 sm:px-6 sm:py-6 lg:px-8 lg:py-8">
       <div className="mx-auto grid max-w-[1440px] gap-6 lg:grid-cols-[300px_minmax(0,1fr)]">
-        <aside className="overflow-hidden rounded-[32px] border border-white/80 bg-slate-950 text-slate-100 shadow-[0_28px_70px_rgba(15,23,42,0.18)]">
+        <aside className="overflow-hidden rounded-[32px] border border-white/80 bg-slate-950 text-slate-100 shadow-[0_28px_70px_rgba(15,23,42,0.18)] motion-safe:animate-[rise-in_420ms_ease-out] lg:sticky lg:top-6 lg:max-h-[calc(100vh-3rem)] lg:overflow-y-auto">
           <div className="space-y-8 p-6 sm:p-7">
             <div className="space-y-4">
               <span className="inline-flex rounded-full border border-white/15 bg-white/8 px-3 py-1 text-xs font-semibold uppercase tracking-[0.24em] text-amber-200">
@@ -67,7 +67,9 @@ function AppShell({ children }) {
           </div>
         </aside>
 
-        <div className="space-y-6">{children}</div>
+        <div className="space-y-6 motion-safe:animate-[rise-in_520ms_ease-out]">
+          {children}
+        </div>
       </div>
     </div>
   )
