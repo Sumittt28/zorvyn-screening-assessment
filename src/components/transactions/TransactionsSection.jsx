@@ -12,7 +12,7 @@ import TransactionTable from './TransactionTable'
 function TransactionsSection() {
   const [editingTransaction, setEditingTransaction] = useState(null)
   const [isCreateModalOpen, setIsCreateModalOpen] = useState(false)
-  const { filters, categories, totalTransactions, transactions } =
+  const { filters, categories, months, totalTransactions, transactions } =
     useTransactionsView()
   const addTransaction = useFinanceStore((state) => state.addTransaction)
   const role = useFinanceStore((state) => state.role)
@@ -95,6 +95,7 @@ function TransactionsSection() {
           <TransactionFilters
             categories={categories}
             filters={filters}
+            months={months}
             resultCount={transactions.length}
             totalTransactions={totalTransactions}
             onFilterChange={setFilter}

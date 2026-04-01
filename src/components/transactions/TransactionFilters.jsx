@@ -8,6 +8,7 @@ function filterFieldClassName() {
 function TransactionFilters({
   categories,
   filters,
+  months,
   resultCount,
   totalTransactions,
   onFilterChange,
@@ -16,6 +17,7 @@ function TransactionFilters({
   const hasActiveFilters =
     filters.search !== defaultFilters.search ||
     filters.category !== defaultFilters.category ||
+    filters.month !== defaultFilters.month ||
     filters.type !== defaultFilters.type ||
     filters.sortBy !== defaultFilters.sortBy
 
@@ -41,7 +43,7 @@ function TransactionFilters({
         </button>
       </div>
 
-      <div className="grid gap-3 lg:grid-cols-[minmax(0,1.2fr)_repeat(3,minmax(0,220px))]">
+      <div className="grid gap-3 lg:grid-cols-[minmax(0,1.1fr)_repeat(4,minmax(0,180px))]">
         <input
           type="search"
           value={filters.search}
@@ -59,6 +61,19 @@ function TransactionFilters({
           {categories.map((category) => (
             <option key={category} value={category}>
               {category}
+            </option>
+          ))}
+        </select>
+
+        <select
+          value={filters.month}
+          onChange={(event) => onFilterChange('month', event.target.value)}
+          className={filterFieldClassName()}
+        >
+          <option value="all">All months</option>
+          {months.map((month) => (
+            <option key={month.value} value={month.value}>
+              {month.label}
             </option>
           ))}
         </select>

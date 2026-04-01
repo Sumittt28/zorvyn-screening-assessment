@@ -2,6 +2,7 @@ import { useFinanceStore } from '../store/useFinanceStore'
 import {
   getFilteredTransactions,
   getTransactionCategories,
+  getTransactionMonthOptions,
 } from '../utils/finance'
 
 export function useTransactionsView() {
@@ -12,6 +13,7 @@ export function useTransactionsView() {
     filters,
     totalTransactions: transactions.length,
     categories: getTransactionCategories(transactions),
+    months: getTransactionMonthOptions(transactions),
     transactions: getFilteredTransactions(transactions, filters),
   }
 }

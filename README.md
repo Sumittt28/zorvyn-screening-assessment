@@ -10,6 +10,7 @@ The dashboard focuses on frontend engineering quality rather than backend integr
 - Time-based balance trend chart built with Recharts
 - Category-based spending breakdown chart built with Recharts
 - Transactions table with search, category/type filters, sorting, and empty states
+- Advanced transaction filtering by month, category, and type
 - CSV and JSON export actions for the currently visible transaction set
 - Role switcher with `Viewer` and `Admin` modes
 - Admin-only add and edit transaction flows

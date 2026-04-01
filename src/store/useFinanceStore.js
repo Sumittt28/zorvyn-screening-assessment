@@ -6,6 +6,7 @@ import { readFinanceStorage } from '../utils/storage'
 export const defaultFilters = {
   search: '',
   category: 'all',
+  month: 'all',
   type: 'all',
   sortBy: 'date-desc',
 }

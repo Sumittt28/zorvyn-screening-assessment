@@ -2,6 +2,14 @@ function parseTransactionDate(dateString) {
   return new Date(`${dateString}T12:00:00`)
 }
 
+export function getTransactionMonthKey(dateString) {
+  const transactionDate = parseTransactionDate(dateString)
+
+  return `${transactionDate.getFullYear()}-${String(
+    transactionDate.getMonth() + 1,
+  ).padStart(2, '0')}`
+}
+
 function getMonthlyBuckets(transactions) {
   const monthlyMap = new Map()
   const sortedTransactions = [...transactions].sort(
@@ -156,12 +164,39 @@ export function getTransactionCategories(transactions) {
   return [...new Set(transactions.map((transaction) => transaction.category))].sort()
 }
 
+export function getTransactionMonthOptions(transactions) {
+  const monthMap = new Map()
+
+  transactions.forEach((transaction) => {
+    const transactionDate = parseTransactionDate(transaction.date)
+    const monthKey = getTransactionMonthKey(transaction.date)
+
+    if (!monthMap.has(monthKey)) {
+      monthMap.set(monthKey, {
+        value: monthKey,
+        label: new Intl.DateTimeFormat('en-US', {
+          month: 'long',
+          year: 'numeric',
+        }).format(transactionDate),
+      })
+    }
+  })
+
+  return [...monthMap.entries()]
+    .sort(([leftKey], [rightKey]) => rightKey.localeCompare(leftKey))
+    .map(([, option]) => option)
+}
+
 export function getFilteredTransactions(transactions, filters) {
   const searchTerm = filters.search.trim().toLowerCase()
 
   const filteredTransactions = transactions.filter((transaction) => {
     const matchesCategory =
       filters.category === 'all' || transaction.category === filters.category
+
+    const matchesMonth =
+      filters.month === 'all' ||
+      getTransactionMonthKey(transaction.date) === filters.month
 
     const matchesType =
       filters.type === 'all' || transaction.type === filters.type
@@ -179,7 +214,7 @@ export function getFilteredTransactions(transactions, filters) {
         .toLowerCase()
         .includes(searchTerm)
 
-    return matchesCategory && matchesType && matchesSearch
+    return matchesCategory && matchesMonth && matchesType && matchesSearch
   })
 
   return filteredTransactions.sort((left, right) => {
