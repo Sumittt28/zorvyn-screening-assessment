@@ -1,11 +1,19 @@
-import BalanceTrendChart from '../components/charts/BalanceTrendChart'
-import SpendingBreakdownChart from '../components/charts/SpendingBreakdownChart'
+import { lazy, Suspense } from 'react'
+
+import ChartPanelFallback from '../components/charts/ChartPanelFallback'
 import InsightsPanel from '../components/dashboard/InsightsPanel'
 import OverviewSummary from '../components/dashboard/OverviewSummary'
 import SectionCard from '../components/shared/SectionCard'
 import TransactionsSection from '../components/transactions/TransactionsSection'
 import { useAnalyticsMetrics } from '../hooks/useAnalyticsMetrics'
 import { useDashboardMetrics } from '../hooks/useDashboardMetrics'
+
+const BalanceTrendChart = lazy(
+  () => import('../components/charts/BalanceTrendChart'),
+)
+const SpendingBreakdownChart = lazy(
+  () => import('../components/charts/SpendingBreakdownChart'),
+)
 
 function DashboardPage() {
   const analyticsMetrics = useAnalyticsMetrics()
@@ -76,14 +84,20 @@ function DashboardPage() {
           title="Balance trend"
           description="A running monthly view of balance progression across the dataset."
         >
-          <BalanceTrendChart data={analyticsMetrics.balanceTrendData} />
+          <Suspense fallback={<ChartPanelFallback />}>
+            <BalanceTrendChart data={analyticsMetrics.balanceTrendData} />
+          </Suspense>
         </SectionCard>
 
         <SectionCard
           title="Spending breakdown"
           description="Category-level expense distribution across the recorded history."
         >
-          <SpendingBreakdownChart data={analyticsMetrics.spendingBreakdownData} />
+          <Suspense fallback={<ChartPanelFallback />}>
+            <SpendingBreakdownChart
+              data={analyticsMetrics.spendingBreakdownData}
+            />
+          </Suspense>
         </SectionCard>
       </section>
 
