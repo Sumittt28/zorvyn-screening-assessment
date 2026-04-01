@@ -1,22 +1,6 @@
+import OverviewSummary from '../components/dashboard/OverviewSummary'
 import SectionCard from '../components/shared/SectionCard'
-
-const summaryPlaceholders = [
-  {
-    label: 'Total Balance',
-    value: '$48,500.00',
-    note: 'Snapshot card ready for live state',
-  },
-  {
-    label: 'Income',
-    value: '$12,420.00',
-    note: 'Will connect to monthly income totals',
-  },
-  {
-    label: 'Expenses',
-    value: '$7,280.00',
-    note: 'Will reflect spending categories',
-  },
-]
+import { useDashboardMetrics } from '../hooks/useDashboardMetrics'
 
 const insightPlaceholders = [
   'Spending trend summary will surface here.',
@@ -25,6 +9,7 @@ const insightPlaceholders = [
 ]
 
 function DashboardPage() {
+  const overviewMetrics = useDashboardMetrics()
   const todayLabel = new Intl.DateTimeFormat('en-US', {
     month: 'long',
     day: 'numeric',
@@ -45,9 +30,10 @@ function DashboardPage() {
                 review.
               </h2>
               <p className="max-w-2xl text-sm leading-7 text-slate-600 sm:text-base">
-                The structure is ready for transactional data, analytics, and
-                role-aware controls. Each section below is scoped so the next
-                commits can add behavior without disturbing the layout.
+                Tracking {overviewMetrics.transactionCount} transactions across{' '}
+                {overviewMetrics.activeCategories} categories. The next sections
+                turn that mock data into searchable tables, charts, and
+                role-aware controls.
               </p>
             </div>
           </div>
@@ -79,24 +65,9 @@ function DashboardPage() {
       >
         <SectionCard
           title="Overview"
-          description="Summary cards and the balance trend chart will live here."
+          description="Store-backed financial totals are now driving the overview cards."
         >
-          <div className="grid gap-4 md:grid-cols-3">
-            {summaryPlaceholders.map((item) => (
-              <article
-                key={item.label}
-                className="rounded-[24px] border border-slate-200 bg-slate-50 px-5 py-5 transition hover:-translate-y-0.5 hover:border-emerald-200 hover:shadow-[0_16px_40px_rgba(15,23,42,0.06)]"
-              >
-                <p className="text-sm font-medium text-slate-500">{item.label}</p>
-                <p className="mt-5 text-3xl font-semibold tracking-[-0.04em] text-slate-950">
-                  {item.value}
-                </p>
-                <p className="mt-3 text-sm leading-6 text-slate-500">
-                  {item.note}
-                </p>
-              </article>
-            ))}
-          </div>
+          <OverviewSummary {...overviewMetrics} />
         </SectionCard>
 
         <SectionCard
@@ -153,7 +124,7 @@ function DashboardPage() {
           <div className="space-y-5">
             <div className="grid gap-3 md:grid-cols-[minmax(0,1fr)_200px_200px]">
               <div className="rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-400">
-                Search transactions
+                Search across {overviewMetrics.transactionCount} transactions
               </div>
               <div className="rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-400">
                 Filter category
