@@ -12,9 +12,11 @@ export const defaultFilters = {
 }
 
 export const roleOptions = ['viewer', 'admin']
+export const themeOptions = ['light', 'dark']
 
 const persistedFinanceState = readFinanceStorage()
 const initialRole = persistedFinanceState?.role || 'viewer'
+const initialTheme = persistedFinanceState?.theme || 'light'
 const initialTransactions =
   Array.isArray(persistedFinanceState?.transactions)
     ? persistedFinanceState.transactions
@@ -22,16 +24,19 @@ const initialTransactions =
 
 export const useFinanceStore = create((set) => ({
   role: initialRole,
+  theme: initialTheme,
   transactions: initialTransactions,
   filters: defaultFilters,
   hydrateState: (persistedState) =>
     set((state) => ({
       role: persistedState.role || state.role,
+      theme: persistedState.theme || state.theme,
       transactions: Array.isArray(persistedState.transactions)
         ? persistedState.transactions
         : state.transactions,
     })),
   setRole: (role) => set({ role }),
+  setTheme: (theme) => set({ theme }),
   setFilter: (key, value) =>
     set((state) => ({
       filters: {

@@ -4,6 +4,10 @@ function isValidRole(role) {
   return role === 'viewer' || role === 'admin'
 }
 
+function isValidTheme(theme) {
+  return theme === 'light' || theme === 'dark'
+}
+
 function isValidTransaction(transaction) {
   return (
     transaction &&
@@ -32,6 +36,7 @@ export function readFinanceStorage() {
 
     return {
       role: isValidRole(parsedValue.role) ? parsedValue.role : null,
+      theme: isValidTheme(parsedValue.theme) ? parsedValue.theme : null,
       transactions: Array.isArray(parsedValue.transactions)
         ? parsedValue.transactions.filter(isValidTransaction)
         : null,
@@ -41,7 +46,7 @@ export function readFinanceStorage() {
   }
 }
 
-export function writeFinanceStorage({ role, transactions }) {
+export function writeFinanceStorage({ role, theme, transactions }) {
   if (typeof window === 'undefined') {
     return
   }
@@ -49,7 +54,7 @@ export function writeFinanceStorage({ role, transactions }) {
   try {
     window.localStorage.setItem(
       financeStorageKey,
-      JSON.stringify({ role, transactions }),
+      JSON.stringify({ role, theme, transactions }),
     )
   } catch {
     // Ignore write failures and keep the dashboard usable.

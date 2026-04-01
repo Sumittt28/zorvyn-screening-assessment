@@ -2,7 +2,7 @@ import { defaultFilters } from '../../store/useFinanceStore'
 import { transactionSortOptions } from '../../utils/finance'
 
 function filterFieldClassName() {
-  return 'h-12 rounded-2xl border border-slate-200 bg-slate-50 px-4 text-sm text-slate-700 outline-none transition placeholder:text-slate-400 focus:border-slate-400 focus:bg-white focus-visible:ring-4 focus-visible:ring-emerald-100'
+  return 'h-12 rounded-2xl border border-slate-200 bg-slate-50 px-4 text-sm text-slate-700 outline-none transition placeholder:text-slate-400 focus:border-slate-400 focus:bg-white focus-visible:ring-4 focus-visible:ring-emerald-100 theme-dark:border-slate-700 theme-dark:bg-slate-950/55 theme-dark:text-slate-100 theme-dark:placeholder:text-slate-500 theme-dark:focus:border-slate-500 theme-dark:focus:bg-slate-900'
 }
 
 function TransactionFilters({
@@ -25,10 +25,10 @@ function TransactionFilters({
     <div className="space-y-4">
       <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.22em] text-slate-500">
+          <p className="text-xs font-semibold uppercase tracking-[0.22em] text-slate-500 theme-dark:text-slate-400">
             Transaction explorer
           </p>
-          <p className="mt-2 text-sm text-slate-600">
+          <p className="mt-2 text-sm text-slate-600 theme-dark:text-slate-300">
             Showing {resultCount} of {totalTransactions} transactions
           </p>
         </div>
@@ -37,7 +37,7 @@ function TransactionFilters({
           type="button"
           onClick={onResetFilters}
           disabled={!hasActiveFilters}
-          className="inline-flex h-11 items-center justify-center rounded-full border border-slate-300 px-5 text-sm font-medium text-slate-700 transition hover:border-slate-950 hover:text-slate-950 focus-visible:ring-4 focus-visible:ring-emerald-100 disabled:cursor-not-allowed disabled:border-slate-200 disabled:text-slate-300"
+          className="inline-flex h-11 items-center justify-center rounded-full border border-slate-300 px-5 text-sm font-medium text-slate-700 transition hover:border-slate-950 hover:text-slate-950 focus-visible:ring-4 focus-visible:ring-emerald-100 disabled:cursor-not-allowed disabled:border-slate-200 disabled:text-slate-300 theme-dark:border-slate-700 theme-dark:text-slate-200 theme-dark:hover:border-slate-500 theme-dark:hover:text-white theme-dark:disabled:border-slate-800 theme-dark:disabled:text-slate-600"
         >
           Reset filters
         </button>

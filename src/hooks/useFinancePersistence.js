@@ -11,11 +11,16 @@ import {
 export function useFinancePersistence() {
   const hydrateState = useFinanceStore((state) => state.hydrateState)
   const role = useFinanceStore((state) => state.role)
+  const theme = useFinanceStore((state) => state.theme)
   const transactions = useFinanceStore((state) => state.transactions)
 
   useEffect(() => {
-    writeFinanceStorage({ role, transactions })
-  }, [role, transactions])
+    writeFinanceStorage({ role, theme, transactions })
+  }, [role, theme, transactions])
+
+  useEffect(() => {
+    document.documentElement.classList.toggle('theme-dark', theme === 'dark')
+  }, [theme])
 
   useEffect(() => {
     function handleStorage(event) {
@@ -28,6 +33,7 @@ export function useFinancePersistence() {
       hydrateState(
         persistedState || {
           role: 'viewer',
+          theme: 'light',
           transactions: mockTransactions,
         },
       )

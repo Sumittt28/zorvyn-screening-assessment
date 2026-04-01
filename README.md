@@ -12,10 +12,11 @@ The dashboard focuses on frontend engineering quality rather than backend integr
 - Transactions table with search, category/type filters, sorting, and empty states
 - Advanced transaction filtering by month, category, and type
 - CSV and JSON export actions for the currently visible transaction set
+- Persisted light and dark theme toggle
 - Role switcher with `Viewer` and `Admin` modes
 - Admin-only add and edit transaction flows
 - Derived insights for top spending category, month comparison, and cash flow
-- LocalStorage persistence for role and transaction data
+- LocalStorage persistence for role, theme, and transaction data
 - Storage event syncing so browser updates can be reflected back into the UI
 - Responsive layout with mobile-friendly transaction cards and a desktop dashboard shell
 
@@ -94,7 +95,7 @@ Current implementation highlights:
 - `Viewer`: read-only access across the dashboard
 - `Admin`: can add new transactions and edit existing ones
 
-Role changes and transaction edits persist locally.
+Role changes, theme preference, and transaction edits persist locally.
 
 ## Notes
 

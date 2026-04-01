@@ -26,18 +26,18 @@ function DashboardPage() {
 
   return (
     <main className="space-y-6">
-      <section className="overflow-hidden rounded-[32px] border border-white/80 bg-white/78 p-6 shadow-[0_22px_60px_rgba(15,23,42,0.08)] backdrop-blur motion-safe:animate-[rise-in_360ms_ease-out] sm:p-7">
+      <section className="overflow-hidden rounded-[32px] border border-white/80 bg-white/78 p-6 shadow-[0_22px_60px_rgba(15,23,42,0.08)] backdrop-blur motion-safe:animate-[rise-in_360ms_ease-out] theme-dark:border-slate-700/80 theme-dark:bg-slate-900/72 theme-dark:shadow-[0_30px_80px_rgba(2,6,23,0.35)] sm:p-7">
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-3xl space-y-4">
-            <span className="inline-flex rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-xs font-semibold uppercase tracking-[0.24em] text-emerald-700">
+            <span className="inline-flex rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-xs font-semibold uppercase tracking-[0.24em] text-emerald-700 theme-dark:border-emerald-500/30 theme-dark:bg-emerald-950/35 theme-dark:text-emerald-200">
               Finance Workspace
             </span>
             <div className="space-y-3">
-              <h2 className="font-['Aptos_Display','Trebuchet_MS',sans-serif] text-3xl font-semibold tracking-[-0.04em] text-slate-950 sm:text-4xl">
+              <h2 className="font-['Aptos_Display','Trebuchet_MS',sans-serif] text-3xl font-semibold tracking-[-0.04em] text-slate-950 theme-dark:text-slate-50 sm:text-4xl">
                 A clear operating view for balance, spending, and transaction
                 review.
               </h2>
-              <p className="max-w-2xl text-sm leading-7 text-slate-600 sm:text-base">
+              <p className="max-w-2xl text-sm leading-7 text-slate-600 theme-dark:text-slate-300 sm:text-base">
                 Tracking {overviewMetrics.transactionCount} transactions across{' '}
                 {overviewMetrics.activeCategories} categories. The sections
                 below now blend searchable records, chart-driven analysis, and
@@ -47,27 +47,27 @@ function DashboardPage() {
           </div>
 
           <div className="grid gap-4 sm:grid-cols-3">
-            <div className="rounded-[24px] border border-slate-200 bg-slate-50 px-5 py-4">
-              <p className="text-xs font-semibold uppercase tracking-[0.22em] text-slate-500">
+            <div className="rounded-[24px] border border-slate-200 bg-slate-50 px-5 py-4 theme-dark:border-slate-700 theme-dark:bg-slate-950/60">
+              <p className="text-xs font-semibold uppercase tracking-[0.22em] text-slate-500 theme-dark:text-slate-400">
                 Focus month
               </p>
-              <p className="mt-2 text-lg font-semibold text-slate-950">
+              <p className="mt-2 text-lg font-semibold text-slate-950 theme-dark:text-slate-50">
                 {overviewMetrics.referenceMonthLabel}
               </p>
             </div>
-            <div className="rounded-[24px] border border-amber-200 bg-amber-50 px-5 py-4">
-              <p className="text-xs font-semibold uppercase tracking-[0.22em] text-amber-700">
+            <div className="rounded-[24px] border border-amber-200 bg-amber-50 px-5 py-4 theme-dark:border-amber-500/30 theme-dark:bg-amber-950/35">
+              <p className="text-xs font-semibold uppercase tracking-[0.22em] text-amber-700 theme-dark:text-amber-200">
                 Today
               </p>
-              <p className="mt-2 text-lg font-semibold text-amber-950">
+              <p className="mt-2 text-lg font-semibold text-amber-950 theme-dark:text-amber-100">
                 {todayLabel}
               </p>
             </div>
-            <div className="rounded-[24px] border border-emerald-200 bg-emerald-50 px-5 py-4">
-              <p className="text-xs font-semibold uppercase tracking-[0.22em] text-emerald-700">
+            <div className="rounded-[24px] border border-emerald-200 bg-emerald-50 px-5 py-4 theme-dark:border-emerald-500/30 theme-dark:bg-emerald-950/35">
+              <p className="text-xs font-semibold uppercase tracking-[0.22em] text-emerald-700 theme-dark:text-emerald-200">
                 Persistence
               </p>
-              <p className="mt-2 text-lg font-semibold text-emerald-950">
+              <p className="mt-2 text-lg font-semibold text-emerald-950 theme-dark:text-emerald-100">
                 Saved locally
               </p>
             </div>

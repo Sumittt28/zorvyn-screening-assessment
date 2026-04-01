@@ -37,28 +37,28 @@ function OverviewSummary({
         ))}
       </div>
 
-      <div className="grid gap-4 rounded-[26px] border border-slate-200 bg-slate-50 p-4 md:grid-cols-3">
-        <div className="rounded-[22px] border border-white bg-white px-4 py-4">
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-500">
+      <div className="grid gap-4 rounded-[26px] border border-slate-200 bg-slate-50 p-4 theme-dark:border-slate-700 theme-dark:bg-slate-950/65 md:grid-cols-3">
+        <div className="rounded-[22px] border border-white bg-white px-4 py-4 theme-dark:border-slate-700 theme-dark:bg-slate-900">
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-500 theme-dark:text-slate-400">
             Focus month
           </p>
-          <p className="mt-2 text-lg font-semibold text-slate-950">
+          <p className="mt-2 text-lg font-semibold text-slate-950 theme-dark:text-slate-50">
             {referenceMonthLabel}
           </p>
         </div>
-        <div className="rounded-[22px] border border-white bg-white px-4 py-4">
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-500">
+        <div className="rounded-[22px] border border-white bg-white px-4 py-4 theme-dark:border-slate-700 theme-dark:bg-slate-900">
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-500 theme-dark:text-slate-400">
             Transactions tracked
           </p>
-          <p className="mt-2 text-lg font-semibold text-slate-950">
+          <p className="mt-2 text-lg font-semibold text-slate-950 theme-dark:text-slate-50">
             {transactionCount}
           </p>
         </div>
-        <div className="rounded-[22px] border border-white bg-white px-4 py-4">
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-500">
+        <div className="rounded-[22px] border border-white bg-white px-4 py-4 theme-dark:border-slate-700 theme-dark:bg-slate-900">
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-500 theme-dark:text-slate-400">
             Active categories
           </p>
-          <p className="mt-2 text-lg font-semibold text-slate-950">
+          <p className="mt-2 text-lg font-semibold text-slate-950 theme-dark:text-slate-50">
             {activeCategories}
           </p>
         </div>

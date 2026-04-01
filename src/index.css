@@ -1,13 +1,19 @@
 @import "tailwindcss";
+@custom-variant theme-dark (&:where(.theme-dark, .theme-dark *));
 
 :root {
   color: #0f172a;
   background: #fffdf8;
+  color-scheme: light;
   font-family: "Aptos", "Segoe UI", sans-serif;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+html.theme-dark {
+  color-scheme: dark;
 }
 
 * {
@@ -33,6 +39,16 @@ html {
 body {
   margin: 0;
   min-width: 320px;
+  background: #fffdf8;
+  transition:
+    background-color 220ms ease,
+    color 220ms ease;
+}
+
+html.theme-dark body {
+  background:
+    radial-gradient(circle at top left, rgba(13, 148, 136, 0.12), transparent 24%),
+    linear-gradient(180deg, #07111f 0%, #08101a 100%);
 }
 
 button,

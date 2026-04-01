@@ -66,12 +66,12 @@ function TransactionsSection() {
   return (
     <>
       <div className="space-y-5">
-        <div className="flex flex-col gap-4 rounded-[24px] border border-slate-200 bg-slate-50 px-4 py-4 md:flex-row md:items-center md:justify-between">
+        <div className="flex flex-col gap-4 rounded-[24px] border border-slate-200 bg-slate-50 px-4 py-4 theme-dark:border-slate-700 theme-dark:bg-slate-950/55 md:flex-row md:items-center md:justify-between">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.22em] text-slate-500">
+            <p className="text-xs font-semibold uppercase tracking-[0.22em] text-slate-500 theme-dark:text-slate-400">
               Access mode
             </p>
-            <p className="mt-2 text-sm leading-6 text-slate-600">
+            <p className="mt-2 text-sm leading-6 text-slate-600 theme-dark:text-slate-300">
               {isAdmin
                 ? 'Admin mode is active. You can add new transactions and update existing entries.'
                 : 'Viewer mode is active. Transactions are read-only until the role is switched to Admin.'}
@@ -81,12 +81,12 @@ function TransactionsSection() {
           {isAdmin ? (
             <div className="flex flex-wrap gap-3">
               <button
-                type="button"
-                onClick={() => setIsCreateModalOpen(true)}
-                className="inline-flex h-12 items-center justify-center rounded-full bg-slate-950 px-5 text-sm font-medium text-white transition hover:bg-slate-800 focus-visible:ring-4 focus-visible:ring-slate-200"
-              >
-                Add transaction
-              </button>
+              type="button"
+              onClick={() => setIsCreateModalOpen(true)}
+              className="inline-flex h-12 items-center justify-center rounded-full bg-slate-950 px-5 text-sm font-medium text-white transition hover:bg-slate-800 focus-visible:ring-4 focus-visible:ring-slate-200 theme-dark:bg-emerald-500 theme-dark:text-slate-950 theme-dark:hover:bg-emerald-400 theme-dark:focus-visible:ring-emerald-200/40"
+            >
+              Add transaction
+            </button>
             </div>
           ) : null}
         </div>
