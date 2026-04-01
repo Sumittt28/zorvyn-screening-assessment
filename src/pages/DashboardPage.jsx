@@ -1,15 +1,14 @@
+import BalanceTrendChart from '../components/charts/BalanceTrendChart'
+import SpendingBreakdownChart from '../components/charts/SpendingBreakdownChart'
+import InsightsPanel from '../components/dashboard/InsightsPanel'
 import OverviewSummary from '../components/dashboard/OverviewSummary'
 import SectionCard from '../components/shared/SectionCard'
 import TransactionsSection from '../components/transactions/TransactionsSection'
+import { useAnalyticsMetrics } from '../hooks/useAnalyticsMetrics'
 import { useDashboardMetrics } from '../hooks/useDashboardMetrics'
 
-const insightPlaceholders = [
-  'Spending trend summary will surface here.',
-  'Monthly comparison will be calculated from store data.',
-  'Role-aware actions will appear once admin controls land.',
-]
-
 function DashboardPage() {
+  const analyticsMetrics = useAnalyticsMetrics()
   const overviewMetrics = useDashboardMetrics()
   const todayLabel = new Intl.DateTimeFormat('en-US', {
     month: 'long',
@@ -32,9 +31,9 @@ function DashboardPage() {
               </h2>
               <p className="max-w-2xl text-sm leading-7 text-slate-600 sm:text-base">
                 Tracking {overviewMetrics.transactionCount} transactions across{' '}
-                {overviewMetrics.activeCategories} categories. The next sections
-                turn that mock data into searchable tables, charts, and
-                role-aware controls.
+                {overviewMetrics.activeCategories} categories. The sections
+                below now blend searchable records, chart-driven analysis, and
+                room for role-aware controls.
               </p>
             </div>
           </div>
@@ -62,7 +61,7 @@ function DashboardPage() {
 
       <section
         id="overview"
-        className="grid gap-6 xl:grid-cols-[minmax(0,1.7fr)_minmax(300px,0.9fr)]"
+        className="grid gap-6"
       >
         <SectionCard
           title="Overview"
@@ -70,50 +69,30 @@ function DashboardPage() {
         >
           <OverviewSummary {...overviewMetrics} />
         </SectionCard>
+      </section>
 
+      <section id="analytics" className="grid gap-6 xl:grid-cols-2">
         <SectionCard
           title="Balance trend"
-          description="This space is reserved for the time-based chart."
+          description="A running monthly view of balance progression across the dataset."
         >
-          <div className="flex min-h-72 items-center justify-center rounded-[24px] border border-dashed border-slate-300 bg-[linear-gradient(180deg,_rgba(248,250,252,0.6),_rgba(241,245,249,0.95))] px-6 text-center">
-            <p className="max-w-xs text-sm leading-6 text-slate-500">
-              Chart scaffolding is in place. Recharts data wiring comes in the
-              analytics phase.
-            </p>
-          </div>
+          <BalanceTrendChart data={analyticsMetrics.balanceTrendData} />
+        </SectionCard>
+
+        <SectionCard
+          title="Spending breakdown"
+          description="Category-level expense distribution across the recorded history."
+        >
+          <SpendingBreakdownChart data={analyticsMetrics.spendingBreakdownData} />
         </SectionCard>
       </section>
 
-      <section
-        id="analytics"
-        className="grid gap-6 xl:grid-cols-[minmax(0,1.35fr)_minmax(320px,0.95fr)]"
-      >
+      <section id="insights">
         <SectionCard
-          title="Spending breakdown"
-          description="Category-level visualization placeholder."
+          title="Insights"
+          description="A few quick takeaways derived directly from the current finance data."
         >
-          <div className="grid min-h-72 place-items-center rounded-[24px] border border-dashed border-slate-300 bg-slate-50 px-6 text-center">
-            <p className="max-w-xs text-sm leading-6 text-slate-500">
-              The category chart will sit here alongside the financial story.
-            </p>
-          </div>
-        </SectionCard>
-
-        <SectionCard
-          id="insights"
-          title="Insights preview"
-          description="Derived callouts will use the same panel once calculations are ready."
-        >
-          <div className="space-y-3">
-            {insightPlaceholders.map((item) => (
-              <div
-                key={item}
-                className="rounded-[22px] border border-slate-200 bg-slate-50 px-4 py-4 text-sm leading-6 text-slate-600"
-              >
-                {item}
-              </div>
-            ))}
-          </div>
+          <InsightsPanel insights={analyticsMetrics.insights} />
         </SectionCard>
       </section>
 

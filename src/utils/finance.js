@@ -2,6 +2,44 @@ function parseTransactionDate(dateString) {
   return new Date(`${dateString}T12:00:00`)
 }
 
+function getMonthlyBuckets(transactions) {
+  const monthlyMap = new Map()
+  const sortedTransactions = [...transactions].sort(
+    (left, right) =>
+      parseTransactionDate(left.date) - parseTransactionDate(right.date),
+  )
+
+  sortedTransactions.forEach((transaction) => {
+    const transactionDate = parseTransactionDate(transaction.date)
+    const key = `${transactionDate.getFullYear()}-${transactionDate.getMonth()}`
+
+    if (!monthlyMap.has(key)) {
+      monthlyMap.set(key, {
+        month: new Intl.DateTimeFormat('en-US', {
+          month: 'short',
+          year: '2-digit',
+        }).format(transactionDate),
+        longMonth: new Intl.DateTimeFormat('en-US', {
+          month: 'long',
+          year: 'numeric',
+        }).format(transactionDate),
+        income: 0,
+        expenses: 0,
+      })
+    }
+
+    const monthlyBucket = monthlyMap.get(key)
+
+    if (transaction.type === 'income') {
+      monthlyBucket.income += transaction.amount
+    } else {
+      monthlyBucket.expenses += transaction.amount
+    }
+  })
+
+  return [...monthlyMap.values()]
+}
+
 function getReferenceDate(transactions) {
   return [...transactions]
     .sort(
@@ -26,6 +64,16 @@ export function formatCurrency(amount) {
     currency: 'USD',
     minimumFractionDigits: 2,
     maximumFractionDigits: 2,
+  }).format(amount)
+}
+
+export function formatCompactCurrency(amount) {
+  return new Intl.NumberFormat('en-US', {
+    style: 'currency',
+    currency: 'USD',
+    notation: 'compact',
+    minimumFractionDigits: 0,
+    maximumFractionDigits: 1,
   }).format(amount)
 }
 
@@ -149,4 +197,103 @@ export function getFilteredTransactions(transactions, filters) {
         return parseTransactionDate(right.date) - parseTransactionDate(left.date)
     }
   })
+}
+
+export function getBalanceTrendData(transactions) {
+  let runningBalance = 0
+
+  return getMonthlyBuckets(transactions).map((bucket) => {
+    runningBalance += bucket.income - bucket.expenses
+
+    return {
+      ...bucket,
+      balance: runningBalance,
+      net: bucket.income - bucket.expenses,
+    }
+  })
+}
+
+export function getSpendingBreakdownData(transactions) {
+  const totalExpense = transactions
+    .filter((transaction) => transaction.type === 'expense')
+    .reduce((sum, transaction) => sum + transaction.amount, 0)
+
+  const spendingByCategory = transactions.reduce((categories, transaction) => {
+    if (transaction.type !== 'expense') {
+      return categories
+    }
+
+    categories.set(
+      transaction.category,
+      (categories.get(transaction.category) || 0) + transaction.amount,
+    )
+
+    return categories
+  }, new Map())
+
+  return [...spendingByCategory.entries()]
+    .map(([category, amount]) => ({
+      category,
+      amount,
+      share: totalExpense === 0 ? 0 : Math.round((amount / totalExpense) * 100),
+    }))
+    .sort((left, right) => right.amount - left.amount)
+}
+
+export function getDerivedInsights(transactions) {
+  const balanceTrendData = getBalanceTrendData(transactions)
+  const spendingBreakdownData = getSpendingBreakdownData(transactions)
+
+  if (balanceTrendData.length === 0) {
+    return []
+  }
+
+  const referenceMonth = balanceTrendData.at(-1)
+  const previousMonth = balanceTrendData.at(-2)
+  const highestSpendingCategory = spendingBreakdownData.at(0)
+  const monthlyNet = referenceMonth.income - referenceMonth.expenses
+
+  const comparisonValue = previousMonth
+    ? referenceMonth.expenses <= previousMonth.expenses
+      ? 'Spending eased'
+      : 'Spending increased'
+    : 'First month tracked'
+
+  const comparisonNote = previousMonth
+    ? `${referenceMonth.longMonth} expenses were ${formatCurrency(
+        referenceMonth.expenses,
+      )} versus ${formatCurrency(previousMonth.expenses)} in ${
+        previousMonth.longMonth
+      }.`
+    : `At least two months are needed before month-over-month comparisons appear.`
+
+  return [
+    {
+      label: 'Highest spending category',
+      value: highestSpendingCategory
+        ? highestSpendingCategory.category
+        : 'No expense data',
+      note: highestSpendingCategory
+        ? `${formatCurrency(highestSpendingCategory.amount)} spent, accounting for ${highestSpendingCategory.share}% of recorded expenses.`
+        : 'Add expense records to surface category outliers.',
+      tone: 'amber',
+    },
+    {
+      label: 'Monthly comparison',
+      value: comparisonValue,
+      note: comparisonNote,
+      tone: 'slate',
+    },
+    {
+      label: 'Cash flow',
+      value:
+        monthlyNet >= 0
+          ? `${formatCurrency(monthlyNet)} net positive`
+          : `${formatCurrency(Math.abs(monthlyNet))} net negative`,
+      note: `${referenceMonth.longMonth} income was ${formatCurrency(
+        referenceMonth.income,
+      )} and expenses were ${formatCurrency(referenceMonth.expenses)}.`,
+      tone: monthlyNet >= 0 ? 'emerald' : 'rose',
+    },
+  ]
 }
