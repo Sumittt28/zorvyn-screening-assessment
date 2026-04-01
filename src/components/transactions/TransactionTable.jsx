@@ -5,7 +5,12 @@ import {
 } from '../../utils/finance'
 import TransactionTypeBadge from './TransactionTypeBadge'
 
-function TransactionTable({ transactions }) {
+function TransactionTable({ onEditTransaction, role, transactions }) {
+  const isAdmin = role === 'admin'
+  const columnClassName = isAdmin
+    ? 'grid grid-cols-[1.1fr_0.85fr_0.95fr_0.8fr_0.65fr] gap-3'
+    : 'grid grid-cols-[1.2fr_0.85fr_0.95fr_0.8fr] gap-3'
+
   return (
     <>
       <div className="space-y-3 md:hidden">
@@ -43,23 +48,36 @@ function TransactionTable({ transactions }) {
                 {formatSignedCurrency(transaction.amount, transaction.type)}
               </p>
             </div>
+
+            {isAdmin ? (
+              <button
+                type="button"
+                onClick={() => onEditTransaction(transaction)}
+                className="mt-4 inline-flex h-10 items-center justify-center rounded-full border border-slate-300 px-4 text-sm font-medium text-slate-700 transition hover:border-slate-950 hover:text-slate-950"
+              >
+                Edit
+              </button>
+            ) : null}
           </article>
         ))}
       </div>
 
       <div className="hidden overflow-hidden rounded-[24px] border border-slate-200 md:block">
-        <div className="grid grid-cols-[1.2fr_0.85fr_0.95fr_0.8fr] gap-3 border-b border-slate-200 bg-slate-50 px-5 py-4 text-xs font-semibold uppercase tracking-[0.2em] text-slate-500">
+        <div
+          className={`${columnClassName} border-b border-slate-200 bg-slate-50 px-5 py-4 text-xs font-semibold uppercase tracking-[0.2em] text-slate-500`}
+        >
           <span>Date</span>
           <span>Amount</span>
           <span>Category</span>
           <span>Type</span>
+          {isAdmin ? <span>Actions</span> : null}
         </div>
 
         <div className="divide-y divide-slate-100 bg-white">
           {transactions.map((transaction) => (
             <div
               key={transaction.id}
-              className="grid grid-cols-[1.2fr_0.85fr_0.95fr_0.8fr] gap-3 px-5 py-4 transition hover:bg-slate-50/80"
+              className={`${columnClassName} px-5 py-4 transition hover:bg-slate-50/80`}
             >
               <div>
                 <p className="text-sm font-semibold text-slate-950">
@@ -90,6 +108,18 @@ function TransactionTable({ transactions }) {
               <div className="flex items-center">
                 <TransactionTypeBadge type={transaction.type} />
               </div>
+
+              {isAdmin ? (
+                <div className="flex items-center">
+                  <button
+                    type="button"
+                    onClick={() => onEditTransaction(transaction)}
+                    className="inline-flex h-10 items-center justify-center rounded-full border border-slate-300 px-4 text-sm font-medium text-slate-700 transition hover:border-slate-950 hover:text-slate-950"
+                  >
+                    Edit
+                  </button>
+                </div>
+              ) : null}
             </div>
           ))}
         </div>

@@ -1,3 +1,5 @@
+import RoleSwitcher from '../components/shared/RoleSwitcher'
+
 const navigationItems = [
   { label: 'Overview', href: '#overview' },
   { label: 'Analytics', href: '#analytics' },
@@ -44,6 +46,8 @@ function AppShell({ children }) {
                 </a>
               ))}
             </nav>
+
+            <RoleSwitcher />
 
             <div className="rounded-[28px] border border-white/10 bg-white/[0.06] p-5">
               <p className="text-xs font-semibold uppercase tracking-[0.22em] text-slate-400">
